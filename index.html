@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>부산대학교 AX Narrative Architect</title>
+  <title>부산대학교 인문대학 AX Narrative Architect · 통합 가이드</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -48,10 +48,82 @@
       background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 20px;
     }
     .session-nav {
-      max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+      max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 82px repeat(7, 1fr); gap: 8px;
     }
-    @media (max-width: 900px) { .session-nav { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 960px) { .session-nav { grid-template-columns: repeat(4, 1fr); } }
     @media (max-width: 560px) { .session-nav { grid-template-columns: repeat(2, 1fr); } }
+    .brand { cursor: pointer; }
+    .sn-btn.home-btn { align-items: center; justify-content: center; text-align: center; }
+
+    /* Home / Main Landing Screen */
+    .home-hero {
+      background: linear-gradient(135deg, #F4F8FE 0%, #FFFFFF 60%, #F3FBF6 100%);
+      border: 1px solid var(--border); border-radius: 22px; padding: 42px 36px; margin-bottom: 24px;
+      position: relative; overflow: hidden;
+    }
+    @media (max-width: 640px) { .home-hero { padding: 28px 20px; } }
+    .home-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 700; color: var(--blue);
+      background: #fff; border: 1px solid #D2E3FC; padding: 5px 14px; border-radius: 20px; margin-bottom: 16px;
+    }
+    .home-hero h1 {
+      font-size: 2.15rem; font-weight: 900; margin: 0 0 14px; letter-spacing: -0.7px; line-height: 1.25; color: var(--dark);
+    }
+    .home-hero h1 span { color: var(--blue); }
+    @media (max-width: 640px) { .home-hero h1 { font-size: 1.6rem; } }
+    .home-lead {
+      font-size: 1.04rem; color: var(--dark); max-width: 780px; margin: 0 0 10px; font-weight: 500; line-height: 1.75;
+    }
+    .home-sub {
+      font-size: 0.94rem; color: var(--gray); max-width: 760px; margin: 0 0 24px; line-height: 1.7;
+    }
+    .home-cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .home-cta-row .hero-cta { margin-top: 0; padding: 10px 20px; font-size: 0.92rem; border-radius: 10px; }
+
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+    @media (max-width: 768px) { .pillars-grid { grid-template-columns: 1fr; } }
+    .pillar-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .pillar-num { font-size: 0.78rem; font-weight: 900; color: var(--blue); letter-spacing: 0.5px; margin-bottom: 6px; display: block; }
+    .pillar-card h3 { margin: 0 0 8px; font-size: 1.02rem; font-weight: 800; color: var(--dark); }
+    .pillar-card p { margin: 0; font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+
+    .home-sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px; margin: 0 0 14px;
+    }
+    .home-sec-head h2 { margin: 0; font-size: 1.25rem; font-weight: 900; color: var(--dark); }
+    .home-sec-head span { font-size: 0.86rem; color: var(--gray); }
+
+    .session-cards-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    }
+    @media (max-width: 720px) { .session-cards-grid { grid-template-columns: 1fr; } }
+    .sc-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 20px 22px;
+      text-align: left; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; gap: 8px;
+      position: relative;
+    }
+    .sc-card:hover {
+      border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(26,115,232,0.09);
+    }
+    .sc-card.finale {
+      background: linear-gradient(135deg, #F8FAFF 0%, #F4FBF7 100%);
+      border-color: #C5DCF9;
+    }
+    .sc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sc-badge {
+      font-size: 0.78rem; font-weight: 900; color: var(--blue); background: var(--blue-bg);
+      padding: 3px 10px; border-radius: 20px;
+    }
+    .sc-badge.soon { color: #B06000; background: var(--yellow-bg); }
+    .sc-badge.finale { color: #137333; background: var(--green-bg); }
+    .sc-stamp { font-size: 0.78rem; font-weight: 700; color: var(--gray); }
+    .sc-title { font-size: 1.08rem; font-weight: 800; color: var(--dark); margin: 2px 0 0; }
+    .sc-desc { font-size: 0.88rem; color: var(--gray); margin: 0; line-height: 1.55; flex: 1; }
+    .sc-foot { font-size: 0.82rem; font-weight: 700; color: var(--blue); margin-top: 4px; }
     .sn-btn {
       background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 10px;
       text-align: left; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; gap: 2px;
@@ -238,23 +310,117 @@
       padding: 12px 20px; border-radius: 8px; font-size: 0.9rem; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 200;
     }
     .toast.show { opacity: 1; }
+
+    /* Google 4-color Top Hairline Bar */
+    .google-bar {
+      display: flex; height: 4px; width: 100%; position: sticky; top: 0; z-index: 130;
+    }
+    .google-bar div:nth-child(1) { flex: 1; background: var(--blue); }
+    .google-bar div:nth-child(2) { flex: 1; background: var(--red); }
+    .google-bar div:nth-child(3) { flex: 1; background: var(--yellow); }
+    .google-bar div:nth-child(4) { flex: 1; background: var(--green); }
+    header { top: 4px; }
+
+    /* Harmonious Google Brand Color Tokens per Session (High Readability) */
+    [data-accent="blue"]   { --ac: #1A73E8; --ac-ink: #174EA6; --ac-bg: #E8F0FE; --ac-bd: #D2E3FC; }
+    [data-accent="red"]    { --ac: #D93025; --ac-ink: #A50E0E; --ac-bg: #FCE8E6; --ac-bd: #FAD2CF; }
+    [data-accent="yellow"] { --ac: #E37400; --ac-ink: #9A4E00; --ac-bg: #FEF7E0; --ac-bd: #FDE293; }
+    [data-accent="green"]  { --ac: #1E8E3E; --ac-ink: #137333; --ac-bg: #E6F4EA; --ac-bd: #CEEAD6; }
+
+    /* Top Header Unified Worksheet Button */
+    .hub-btn.primary { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .hub-btn.primary:hover { background: #3C4043; border-color: #3C4043; color: #fff; }
+
+    /* Master Nav Color Accents */
+    .sn-btn { position: relative; overflow: hidden; }
+    .sn-btn[data-accent] .sn-num { color: var(--ac-ink); }
+    .sn-btn[data-accent]:hover { border-color: var(--ac); }
+    .sn-btn[data-accent].active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .sn-btn[data-accent].active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ac);
+    }
+    .sn-btn[data-accent].active .sn-num { color: #fff; }
+    .sn-btn[data-accent] .sn-tag.now { background: var(--ac-bg); color: var(--ac-ink); }
+
+    /* Home Hero Refined (Clean White + Subtle 4-Color Accent) */
+    .home-hero {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px 36px 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(32,33,36,0.03);
+    }
+    .home-hero::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--blue) 0% 25%, var(--red) 25% 50%, var(--yellow) 50% 75%, var(--green) 75% 100%);
+    }
+    .home-eyebrow {
+      color: var(--gray); background: var(--surface); border: 1px solid var(--border);
+    }
+    .home-hero h1 span { color: var(--blue); }
+    .home-sub { margin-bottom: 0; }
+
+    /* 3 Pillars with Restrained Google Brand Accents */
+    .pillar-card { border-top: 3px solid var(--ac, var(--border)); }
+    .pillar-card .pillar-num { color: var(--ac-ink, var(--blue)); }
+
+    /* Home Session Cards with Harmonious Accents */
+    .sc-card { border-top: 3px solid var(--ac, var(--border)); }
+    .sc-card:hover { border-color: var(--ac, var(--blue)); box-shadow: 0 8px 20px rgba(32,33,36,0.08); }
+    .sc-card .sc-badge { background: var(--ac-bg, var(--blue-bg)); color: var(--ac-ink, var(--blue)); }
+    .sc-card .sc-foot { color: var(--ac-ink, var(--blue)); }
+    .sc-card.finale {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-top: 3px solid var(--green);
+    }
+    .sc-card.finale:hover { border-color: var(--green); }
+
+    /* Session View Accent Inheritance */
+    .session-view[data-accent] .s-hero {
+      background: linear-gradient(135deg, var(--ac-bg) 0%, #FFFFFF 65%);
+      border-color: var(--ac-bd);
+    }
+    .session-view[data-accent] .s-pill {
+      background: #FFFFFF; color: var(--ac-ink); border: 1px solid var(--ac-bd);
+    }
+    .session-view[data-accent] .hero-cta {
+      background: var(--ac); color: #fff;
+    }
+    .session-view[data-accent] .hero-cta:hover { filter: brightness(0.92); background: var(--ac); }
+    .session-view[data-accent] .hero-cta.secondary {
+      background: #fff; color: var(--ac-ink); border: 1.5px solid var(--ac);
+    }
+    .session-view[data-accent] .hero-cta.secondary:hover { background: var(--ac-bg); filter: none; }
+    .session-view[data-accent] .st-btn:hover { border-color: var(--ac); }
+    .session-view[data-accent] .st-btn.active { background: var(--ac); border-color: var(--ac); color: #fff; }
+    .session-view[data-accent] .step-pill:not(.green):not(.red):not(.yellow) { background: var(--ac); }
+    .session-view[data-accent] .mini-box h4 { color: var(--ac-ink); }
+    .session-view[data-accent] .fg-ex { border-left-color: var(--ac); }
+    .session-view[data-accent] .copy-card { background: var(--surface); border-color: var(--ac-bd); }
+    .session-view[data-accent] .copy-label { color: var(--ac-ink); }
+    .session-view[data-accent] .btn-copy { background: var(--ac); }
+    .session-view[data-accent] .btn-copy:hover { filter: brightness(0.92); background: var(--ac); }
   </style>
 </head>
 <body>
 
+<div class="google-bar"><div></div><div></div><div></div><div></div></div>
+
 <header>
   <div class="header-inner">
-    <div class="brand">
+    <div class="brand" onclick="openHome()" title="메인 화면으로 이동">
       <div class="dots">
         <span style="background:var(--blue)"></span>
         <span style="background:var(--red)"></span>
         <span style="background:var(--yellow)"></span>
         <span style="background:var(--green)"></span>
       </div>
-      <span>인문대학 AX 웹앱 메이커 · 1~7회차 통합 가이드</span>
+      <span>부산대학교 인문대학 AX Narrative Architect</span>
     </div>
     <div class="hub-links">
-      <a class="hub-btn primary" id="topWorksheetBtn" href="https://hhhehe22.github.io/pusanAXworksheet/?session=1#s1" target="_blank">1회차 워크시트 작성하기</a>
+      <a class="hub-btn primary" id="topWorksheetBtn" href="https://hhhehe22.github.io/2026pusanAXworksheet/" target="_blank">통합 워크시트</a>
       <a class="hub-btn" href="https://aistudio.google.com" target="_blank">Google AI Studio</a>
       <a class="hub-btn" href="https://notebooklm.google.com" target="_blank">Gemini Notebook</a>
       <a class="hub-btn" href="https://gemini.google.com" target="_blank">Gemini</a>
@@ -265,31 +431,35 @@
 <!-- 1~7회차 마스터 네비게이션 -->
 <div class="session-nav-wrap">
   <nav class="session-nav" aria-label="회차 선택">
-    <button class="sn-btn active" data-s="1" onclick="openSession(1)">
+    <button class="sn-btn home-btn active" data-s="0" onclick="openHome()">
+      <span class="sn-num">HOME</span>
+      <span class="sn-title">메인</span>
+    </button>
+    <button class="sn-btn" data-s="1" data-accent="blue" onclick="openSession(1)">
       <div class="sn-top"><span class="sn-num">1회차</span><span class="sn-tag now">실습</span></div>
       <span class="sn-title">전공 탐색 & 기회 발굴</span>
     </button>
-    <button class="sn-btn" data-s="2" onclick="openSession(2)">
+    <button class="sn-btn" data-s="2" data-accent="red" onclick="openSession(2)">
       <div class="sn-top"><span class="sn-num">2회차</span><span class="sn-tag now">실습</span></div>
       <span class="sn-title">아이디어 공방 & 선택</span>
     </button>
-    <button class="sn-btn" data-s="3" onclick="openSession(3)">
+    <button class="sn-btn" data-s="3" data-accent="yellow" onclick="openSession(3)">
       <div class="sn-top"><span class="sn-num">3회차</span><span class="sn-tag now">실습</span></div>
       <span class="sn-title">지시문 & 시트 웹앱</span>
     </button>
-    <button class="sn-btn" data-s="4" onclick="openSession(4)">
+    <button class="sn-btn" data-s="4" data-accent="green" onclick="openSession(4)">
       <div class="sn-top"><span class="sn-num">4회차</span><span class="sn-tag now">실습</span></div>
       <span class="sn-title">근거 검증 & Skill</span>
     </button>
-    <button class="sn-btn" data-s="5" onclick="openSession(5)">
+    <button class="sn-btn" data-s="5" data-accent="blue" onclick="openSession(5)">
       <div class="sn-top"><span class="sn-num">5회차</span><span class="sn-tag now">실습</span></div>
       <span class="sn-title">API 실습 & AI Studio</span>
     </button>
-    <button class="sn-btn" data-s="6" onclick="openSession(6)">
+    <button class="sn-btn" data-s="6" data-accent="yellow" onclick="openSession(6)">
       <div class="sn-top"><span class="sn-num">6회차</span><span class="sn-tag soon">예고</span></div>
       <span class="sn-title">PRD 고도화 & 클리닉</span>
     </button>
-    <button class="sn-btn" data-s="7" onclick="openSession(7)">
+    <button class="sn-btn" data-s="7" data-accent="green" onclick="openSession(7)">
       <div class="sn-top"><span class="sn-num">7회차</span><span class="sn-tag soon">예고</span></div>
       <span class="sn-title">최종 배포 & 쇼케이스</span>
     </button>
@@ -299,14 +469,106 @@
 <div class="container">
 
   <!-- =========================================================
+       메인 화면 (HOME · 프로젝트 소개 및 회차 선택)
+  ========================================================== -->
+  <section class="session-view active" id="view-home">
+    <div class="home-hero">
+      <div class="home-eyebrow">부산대학교 인문대학 · 7회차 실습 + 최종 쇼케이스</div>
+      <h1>부산대학교 인문대학<br/><span>AX Narrative Architect</span></h1>
+      <p class="home-lead">
+        단순히 AI 사용 방법을 배우는 데서 멈추지 않습니다.<br/>
+        천천히 익히며 <b>자신의 삶과 전공 속에서 AI를 능동적이고 주체적으로 활용</b>하고, 나만의 웹앱을 직접 설계·개발하는 과정 속에서 진짜 <b>AX(AI 전환)</b>를 경험합니다.
+      </p>
+      <p class="home-sub">
+        문제 발견부터 근거 검증, AI 가드레일·Skill 설계, API 연결, Google AI Studio 빌드, 그리고 최종 발표까지—7회차의 여정을 따라 한 편의 완성된 웹앱과 서사를 만들어 보세요.
+      </p>
+
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card" data-accent="blue">
+        <span class="pillar-num">01 · LIFE & MAJOR</span>
+        <h3>내 삶과 전공에서 출발</h3>
+        <p>남의 기술 트렌드가 아니라, 내가 일상과 전공 수업에서 겪는 구체적인 불편과 인문학적 질문에서 프로젝트를 시작합니다.</p>
+      </div>
+      <div class="pillar-card" data-accent="red">
+        <span class="pillar-num">02 · AGENCY</span>
+        <h3>능동적·주체적 AI 활용</h3>
+        <p>AI의 답을 그대로 받아쓰지 않습니다. 원문을 대조해 오류를 잡고, 가드레일과 판단 기준을 세워 내가 AI를 지휘합니다.</p>
+      </div>
+      <div class="pillar-card" data-accent="green">
+        <span class="pillar-num">03 · EXPERIENCE AX</span>
+        <h3>앱 개발로 경험하는 AX</h3>
+        <p>비전공자도 직접 눌러 보고 배포할 수 있는 1인 1웹앱을 만들며, 기획자이자 아키텍트로서 AI 전환(AX)을 체감합니다.</p>
+      </div>
+    </div>
+
+    <div class="home-sec-head">
+      <h2>전체 커리큘럼 · 회차를 선택해 들어가세요</h2>
+      <span>각 카드를 클릭하면 해당 회차의 실습 가이드로 이동합니다</span>
+    </div>
+
+    <div class="session-cards-grid">
+      <button class="sc-card" data-accent="blue" onclick="openSession(1)">
+        <div class="sc-top"><span class="sc-badge">1회차 · 실습</span><span class="sc-stamp">인장 「발견」</span></div>
+        <h3 class="sc-title">전공 탐색과 기회 발굴</h3>
+        <p class="sc-desc">AI의 한계와 실수(틀림·빠짐·얕음)를 전공자의 눈으로 잡아내고, 내 재료와 일상에서 출발한 웹앱 후보 5개를 발굴합니다.</p>
+        <span class="sc-foot">1회차 가이드 열기 →</span>
+      </button>
+
+      <button class="sc-card" data-accent="red" onclick="openSession(2)">
+        <div class="sc-top"><span class="sc-badge">2회차 · 실습</span><span class="sc-stamp">인장 「선택」</span></div>
+        <h3 class="sc-title">아이디어 공방과 선택</h3>
+        <p class="sc-desc">새 채팅에서 AI 사고 파트너 4가지(넓히는·사용자·반대하는·따져 보는 AI)로 검증하고, 최종 1개와 AX 미션 브리프를 확정합니다.</p>
+        <span class="sc-foot">2회차 가이드 열기 →</span>
+      </button>
+
+      <button class="sc-card" data-accent="yellow" onclick="openSession(3)">
+        <div class="sc-top"><span class="sc-badge">3회차 · 실습</span><span class="sc-stamp">인장 「설계」</span></div>
+        <h3 class="sc-title">좋은 지시문 & 시트 웹앱 배포</h3>
+        <p class="sc-desc">좋은 지시문 4칸(+ 답 모양)의 구조를 익히고, 구글 스프레드시트와 Apps Script를 연동해 첫 웹앱 배포를 경험합니다.</p>
+        <span class="sc-foot">3회차 가이드 열기 →</span>
+      </button>
+
+      <button class="sc-card" data-accent="green" onclick="openSession(4)">
+        <div class="sc-top"><span class="sc-badge">4회차 · 실습</span><span class="sc-stamp">인장 「근거」</span></div>
+        <h3 class="sc-title">근거 검증 & Gemini Skill 훈련</h3>
+        <p class="sc-desc">Gemini Notebook 원문 대조와 AI 가드레일 카드로 헛소리 방지선을 긋고, 내 웹앱의 두뇌가 될 @Skill을 완성합니다.</p>
+        <span class="sc-foot">4회차 가이드 열기 →</span>
+      </button>
+
+      <button class="sc-card" data-accent="blue" onclick="openSession(5)">
+        <div class="sc-top"><span class="sc-badge">5회차 · 실습</span><span class="sc-stamp">인장 「구현」</span></div>
+        <h3 class="sc-title">API 실습 & AI Studio 첫 시제품</h3>
+        <p class="sc-desc">위키백과·Gemini API 지식카드로 API와 키 관리 원리를 체험한 뒤, Google AI Studio에서 나만의 첫 시제품 웹앱을 빌드합니다.</p>
+        <span class="sc-foot">5회차 가이드 열기 →</span>
+      </button>
+
+      <button class="sc-card" data-accent="yellow" onclick="openSession(6)">
+        <div class="sc-top"><span class="sc-badge soon">6회차 · 예고</span><span class="sc-stamp">PRD v1 → v2</span></div>
+        <h3 class="sc-title">PRD 고도화 & 오해 지점 클리닉</h3>
+        <p class="sc-desc">시제품의 허점을 설계서(PRD)로 정밀 진단해 AI의 오해 지점을 고치고, 필요시 구글 시트 데이터를 연결해 완성도를 높입니다.</p>
+        <span class="sc-foot">6회차 로드맵 보기 →</span>
+      </button>
+
+      <button class="sc-card finale" data-accent="green" onclick="openSession(7)" style="grid-column: 1 / -1;">
+        <div class="sc-top"><span class="sc-badge finale">7회차 · 최종 발표</span><span class="sc-stamp">AX Narrative Showcase</span></div>
+        <h3 class="sc-title">최종 배포 & 90초 쇼케이스</h3>
+        <p class="sc-desc">나만의 1인 1웹앱을 세상에 공개(Publish)하고, 잘 작동하는 대표 사례와 AI 가드레일 방어 장면을 90초 쇼케이스로 선보이며 7회차의 서사를 완성합니다.</p>
+        <span class="sc-foot">7회차 및 최종 발표 안내 보기 →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
        1회차 시작 (완성형 실습 가이드 · 워크시트 1~2칸 1:1 매칭)
   ========================================================== -->
-  <section class="session-view active" id="view-1">
+  <section class="session-view" id="view-1" data-accent="blue">
     <div class="s-hero">
       <span class="s-pill">1회차 핵심 실습 · 100분 · 인장 「발견」 · 워크시트 1~2칸 1:1 매칭</span>
       <h1>1회차: 전공 탐색과 기회 발굴 — 나만의 문제 찾기</h1>
       <p>AI가 얼마나 그럴듯하게 틀리는지 직접 확인하고, 내 전공과 일상의 불편함에서 출발해 진짜 만들 만한 웹앱 후보 5개를 발굴하는 날입니다.</p>
-      <a class="hero-cta" href="https://hhhehe22.github.io/pusanAXworksheet/?session=1#s1" target="_blank">1회차 워크시트 바로 열기 →</a>
+      <a class="hero-cta" href="https://hhhehe22.github.io/2026pusanAXworksheet/?session=1#s1" target="_blank">1회차 워크시트 바로 열기 →</a>
     </div>
 
     <div class="card" style="background:var(--surface);">
@@ -419,12 +681,12 @@
   <!-- =========================================================
        2회차 시작 (완성형 실습 가이드 · 워크시트 1~2칸 1:1 매칭)
   ========================================================== -->
-  <section class="session-view" id="view-2">
+  <section class="session-view" id="view-2" data-accent="red">
     <div class="s-hero">
       <span class="s-pill">2회차 핵심 실습 · 100분 · 인장 「선택」 · 워크시트 1~2칸 1:1 매칭</span>
       <h1>2회차: 아이디어 공방 — 5개 중 진짜 만들 1개 고르기</h1>
       <p>AI에게 4가지 서로 다른 역할을 맡겨 내 아이디어를 넓히고 공격해 본 뒤, 6가지 기준으로 진짜 만들 1개를 확정하고 AX 미션 브리프를 완성합니다.</p>
-      <a class="hero-cta" href="https://hhhehe22.github.io/pusanAXworksheet/?session=2#s2" target="_blank">2회차 워크시트 바로 열기 →</a>
+      <a class="hero-cta" href="https://hhhehe22.github.io/2026pusanAXworksheet/?session=2#s2" target="_blank">2회차 워크시트 바로 열기 →</a>
     </div>
 
     <div class="card" style="background:var(--surface);">
@@ -535,12 +797,12 @@
   <!-- =========================================================
        3회차 시작 (완성형 실습 가이드 · 지시문 설계 + 구글 시트·Apps Script 웹앱)
   ========================================================== -->
-  <section class="session-view" id="view-3">
+  <section class="session-view" id="view-3" data-accent="yellow">
     <div class="s-hero">
       <span class="s-pill">3회차 핵심 실습 · 100분 · 인장 「설계」 · 워크시트 1~2칸 1:1 매칭</span>
       <h1>3회차: 좋은 지시문 설계 & 구글 시트·Apps Script 웹앱 배포</h1>
       <p>AI가 딴소리를 하지 않도록 좋은 지시문 4칸의 뼈대를 세우고, Gemini Canvas와 구글 스프레드시트 + Apps Script를 연동해 내 첫 웹앱을 세상에 배포해 보는 날입니다.</p>
-      <a class="hero-cta" href="https://hhhehe22.github.io/pusanAXworksheet/?session=3#s3" target="_blank">3회차 워크시트 바로 열기 →</a>
+      <a class="hero-cta" href="https://hhhehe22.github.io/2026pusanAXworksheet/?session=3#s3" target="_blank">3회차 워크시트 바로 열기 →</a>
     </div>
 
     <div class="sub-tabs cols-3" data-group="s3">
@@ -666,13 +928,13 @@ function saveRecord(name, content) {
   <!-- =========================================================
        4회차 시작 (핵심 실습 · 워크시트 1~4칸 1:1 가이드)
   ========================================================== -->
-  <section class="session-view" id="view-4">
+  <section class="session-view" id="view-4" data-accent="green">
     <div class="s-hero">
       <span class="s-pill">4회차 핵심 실습 · 100분 · 워크시트 1~4칸 1:1 매칭</span>
       <h1>4회차: 내 웹앱이 헛소리하지 않게 만드는 날</h1>
       <p>지난 시간까지 웹앱의 껍데기를 맛보았다면, 오늘은 웹앱 속에 들어갈 똑똑하고 믿을 수 있는 <b>'두뇌(근거 자료 + 가드레일 + Skill)'</b>를 만듭니다.</p>
       <div class="hero-cta-group">
-        <a class="hero-cta" href="https://hhhehe22.github.io/pusanAXworksheet/?session=4#s4" target="_blank">4회차 워크시트 바로 열기 →</a>
+        <a class="hero-cta" href="https://hhhehe22.github.io/2026pusanAXworksheet/?session=4#s4" target="_blank">4회차 워크시트 바로 열기 →</a>
         <a class="hero-cta secondary" href="https://drive.google.com/drive/folders/1zKGqRK-6l6Q8vfDwM8Vl87lTC3QIJ8dE?usp=sharing" target="_blank">4회차 스타터 PDF 다운로드 ↗</a>
       </div>
     </div>
@@ -872,12 +1134,12 @@ function saveRecord(name, content) {
   <!-- =========================================================
        5회차 시작 (핵심 실습 · Apps Script API 지식카드 + AI Studio 빌드)
   ========================================================== -->
-  <section class="session-view" id="view-5">
+  <section class="session-view" id="view-5" data-accent="blue">
     <div class="s-hero">
       <span class="s-pill">5회차 핵심 실습 · 100분 · API 실습 + AI Studio 첫 시제품</span>
       <h1>5회차: API 연결 체험 & 내 AI 두뇌에 웹사이트 옷 입히기</h1>
       <p>먼저 구글 시트에서 <b>위키백과 + Gemini API 지식카드</b>를 만들며 외부 API와 키 관리의 원리를 익힌 뒤, <b>Google AI Studio</b>로 나만의 첫 시제품 웹앱을 완성합니다.</p>
-      <a class="hero-cta" href="https://hhhehe22.github.io/pusanAXworksheet/?session=5#s5" target="_blank">5회차 워크시트 바로 열기 →</a>
+      <a class="hero-cta" href="https://hhhehe22.github.io/2026pusanAXworksheet/?session=5#s5" target="_blank">5회차 워크시트 바로 열기 →</a>
     </div>
 
     <!-- 도구 비교 -->
@@ -1460,12 +1722,12 @@ function toast_(msg) {
   <!-- =========================================================
        6회차 시작 (로드맵 예고 · 다음 주 이 구역만 교체하여 확장)
   ========================================================== -->
-  <section class="session-view" id="view-6">
+  <section class="session-view" id="view-6" data-accent="yellow">
     <div class="s-hero soon-hero">
       <span class="s-pill yellow">6회차 로드맵 예고 · 추후 상세 가이드 업데이트</span>
       <h1>6회차: PRD 고도화 & 오해 지점 클리닉</h1>
       <p>5회차에 만든 첫 시제품의 허점을 설계서(PRD v1 → v2)로 정밀 진단하고, 필요시 구글 시트를 연결해 완성도를 끌어올리는 시간입니다.</p>
-      <a class="hero-cta" href="https://hhhehe22.github.io/pusanAXworksheet/?session=6#s6" target="_blank">6회차 워크시트 바로 열기 →</a>
+      <a class="hero-cta" href="https://hhhehe22.github.io/2026pusanAXworksheet/?session=6#s6" target="_blank">6회차 워크시트 바로 열기 →</a>
     </div>
 
     <div class="card">
@@ -1490,12 +1752,12 @@ function toast_(msg) {
   <!-- =========================================================
        7회차 시작 (로드맵 예고 · 다음 주 이 구역만 교체하여 확장)
   ========================================================== -->
-  <section class="session-view" id="view-7">
+  <section class="session-view" id="view-7" data-accent="green">
     <div class="s-hero soon-hero">
       <span class="s-pill yellow">7회차 로드맵 예고 · 최종 완성</span>
       <h1>7회차: 최종 배포 & 90초 쇼케이스</h1>
       <p>나만의 1인 1웹앱을 세상에 공개(Publish)하고, 90초 동안 핵심 시연과 가드레일 방어 장면을 친구들에게 선보이는 피날레 시간입니다.</p>
-      <a class="hero-cta" href="https://hhhehe22.github.io/pusanAXworksheet/?session=7#s7" target="_blank">7회차 워크시트 바로 열기 →</a>
+      <a class="hero-cta" href="https://hhhehe22.github.io/2026pusanAXworksheet/?session=7#s7" target="_blank">7회차 워크시트 바로 열기 →</a>
     </div>
 
     <div class="card">
@@ -1524,7 +1786,19 @@ function toast_(msg) {
 <div class="toast" id="toast">클립보드에 복사되었습니다!</div>
 
 <script>
-  const WORKSHEET_BASE_URL = "https://hhhehe22.github.io/pusanAXworksheet/";
+  const WORKSHEET_BASE_URL = "https://hhhehe22.github.io/2026pusanAXworksheet/";
+
+  function openHome() {
+    document.querySelectorAll('.sn-btn').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.s) === 0);
+    });
+    document.querySelectorAll('.session-view').forEach(v => v.classList.remove('active'));
+    const home = document.getElementById('view-home');
+    if (home) home.classList.add('active');
+
+    history.replaceState(null, '', '#home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   function openSession(num) {
     document.querySelectorAll('.sn-btn').forEach(b => {
@@ -1533,12 +1807,6 @@ function toast_(msg) {
     document.querySelectorAll('.session-view').forEach(v => v.classList.remove('active'));
     const target = document.getElementById('view-' + num);
     if (target) target.classList.add('active');
-
-    const topBtn = document.getElementById('topWorksheetBtn');
-    if (topBtn) {
-      topBtn.href = `${WORKSHEET_BASE_URL}?session=${num}#s${num}`;
-      topBtn.textContent = `${num}회차 워크시트 작성하기`;
-    }
 
     localStorage.setItem('ax_maker_last_session', num);
     history.replaceState(null, '', '#s' + num);
@@ -1639,8 +1907,7 @@ function toast_(msg) {
     if (hash && /^#s[1-7]$/.test(hash)) {
       openSession(Number(hash.slice(2)));
     } else {
-      const saved = Number(localStorage.getItem('ax_maker_last_session'));
-      openSession(saved >= 1 && saved <= 7 ? saved : 1);
+      openHome();
     }
   });
 </script>
