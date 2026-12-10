@@ -1913,6 +1913,55 @@ function toast_(msg) {
           <p class="fg-desc">옆 짝꿍에게 <b>아무 설명도 하지 말고</b> 내 앱을 3분간 눌러 보게 하세요. 짝꿍이 "어? 여기서 뭘 눌러야 해?" 하고 멈칫한 버튼이나 안내 문구 딱 1곳만 바로 고치고 기록합니다.</p>
         </div>
 
+        <div class="field-guide">
+          <div class="fg-top"><span class="fg-label">④ 무료 한도 아끼며 무한 테스트하기 (연습 모드 & 한도 방어 팁)</span><span class="fg-tag">429 한도 초과 예방</span></div>
+          <p class="fg-desc">
+            미리보기 안에서 "한도 초과(429)"가 떠도 걱정하지 마세요. <b>왼쪽 채팅창(앱 코드를 고쳐주는 건축가 AI)</b>과 <b>오른쪽 미리보기(앱 안에서 답변하는 직원 AI)</b>의 한도는 별개이므로 화면·디자인 수정은 계속할 수 있습니다.
+          </p>
+
+          <div class="copy-card" style="margin-top:8px;">
+            <div class="copy-top">
+              <span class="copy-label">추천 · 연습(가짜 응답) 모드 스위치 추가 프롬프트 (AI Studio 채팅창에 입력)</span>
+              <button class="btn-copy" onclick="copyText('s6MockMode')">프롬프트 복사</button>
+            </div>
+            <pre class="copy-pre" id="s6MockMode">화면 맨 위 구석에 [연습 모드 (가짜 응답) ON / OFF] 토글 스위치를 하나 만들어 줘. 스위치가 ON일 때는 실제 AI API를 호출하지 말고, 0.5초 뒤에 미리 준비된 샘플 결과(정상 답변 예시 1개 + 자료 밖 질문일 때 거절 안내 예시 1개)를 화면에 바로 띄워 줘. 디자인과 화면 흐름을 수정할 때는 ON으로 테스트하고, 최종 확인할 때만 OFF로 꺼서 실제 AI를 호출할 수 있게 해 줘.</pre>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="mini-box soft">
+              <h4>평소 수정 & 짝꿍 3분 테스트 때</h4>
+              <p>스위치를 <b>ON</b>으로 두고 무료 한도를 단 1번도 쓰지 않은 채 화면과 예외 처리를 마음껏 고칩니다.</p>
+            </div>
+            <div class="mini-box soft">
+              <h4>진짜 AI 검증 & 30초 녹화 때</h4>
+              <p>수정이 끝난 뒤 스위치를 <b>OFF</b>로 끄고, 실제 AI를 딱 2~3번만 호출해 확인한 뒤 바로 30초 녹화를 뜹니다.</p>
+            </div>
+          </div>
+
+          <details class="acc" style="margin-top:10px;">
+            <summary>이미 무료 한도가 꽉 찼을 때 즉시 테스트를 이어가는 2가지 방법 (클릭)</summary>
+            <div style="margin-top:8px;">
+              <p class="fg-desc" style="margin-bottom:6px;"><b>1) 다른 경량 모델로 갈아타기 (모델별 한도 분리):</b> 무료 할당량은 모델별로 따로 계산됩니다. 기존 모델이 막혔다면 경량 모델로 전환해 새 한도로 테스트하세요.</p>
+              <div class="copy-card" style="margin-top:0; margin-bottom:12px;">
+                <div class="copy-top">
+                  <span class="copy-label">경량 모델 전환 요청 (AI Studio 채팅창)</span>
+                  <button class="btn-copy" onclick="copyText('s6LiteModel')">복사</button>
+                </div>
+                <pre class="copy-pre" id="s6LiteModel">앱 내부에서 호출하는 Gemini 모델을 gemini-3.5-flash-lite로 바꿔 줘.</pre>
+              </div>
+
+              <p class="fg-desc" style="margin-bottom:6px;"><b>2) 빈 칸 입력은 API 호출 전에 화면에서 먼저 차단하기:</b> 아무것도 안 쓰고 눌렀을 때 API까지 호출되면 한도만 낭비됩니다.</p>
+              <div class="copy-card" style="margin-top:0;">
+                <div class="copy-top">
+                  <span class="copy-label">빈 칸 호출 차단 요청 (AI Studio 채팅창)</span>
+                  <button class="btn-copy" onclick="copyText('s6BlockEmpty')">복사</button>
+                </div>
+                <pre class="copy-pre" id="s6BlockEmpty">입력창이 비어 있을 때는 AI API를 절대 호출하지 말고, 화면에서 바로 "질문을 입력해 주세요" 경고 문구만 띄워 줘.</pre>
+              </div>
+            </div>
+          </details>
+        </div>
+
         <details class="acc">
           <summary>(선택 · 여유 있는 학생만) 내 구글 시트 데이터를 웹앱에 연결하고 싶다면?</summary>
           <p class="fg-desc" style="margin-top:6px;">필수 과제가 아닙니다. 핵심 기능 1개가 이미 잘 돌아가고 시간이 남는 경우에만 선택해 시도해 보세요.</p>
@@ -2081,8 +2130,37 @@ function toast_(msg) {
           <label class="chk-item ok-chk" onclick="toggleChk(this)"><input type="checkbox"> <b>비상용 30초 시연 녹화(권장):</b> 발표 당일 와이파이나 API 혼잡에 대비해 핵심 기능 작동 장면을 30초 화면 녹화해 두었다.</label>
         </div>
 
+        <div class="field-guide">
+          <div class="fg-top"><span class="fg-label">② 시연할 때 API 키가 필요한가요? (내 배포 방식별 체크)</span><span class="fg-tag">발표 전 필독</span></div>
+          <div class="grid-2" style="margin-top:8px;">
+            <div class="mini-box soft">
+              <h4>1. Google AI Studio에서 만들고 시연하는 경우 (대부분)</h4>
+              <ul>
+                <li>플랫폼이 내부적으로 Gemini 연결을 처리하므로 <b>별도 API 키 발급·입력이 필요 없습니다.</b></li>
+                <li>단, 다른 사람 노트북에서 게시(Publish) 링크를 열면 무료 한도나 계정 권한 때문에 멈출 수 있으니, <b>본인 노트북에서 로그인된 상태로 화면 공유해 시연</b>하고 30초 영상도 미리 녹화해 두세요.</li>
+              </ul>
+            </div>
+            <div class="mini-box soft">
+              <h4>2. GitHub Pages 외부 배포 · EXAONE 연결 시 (소수)</h4>
+              <ul>
+                <li>외부 배포나 EXAONE 연결 시에는 본인 API 키가 필요합니다.</li>
+                <li><b>절대 코드·깃허브·워크시트에 키를 직접 적어 넣지 마세요.</b> (유출 시 계정 정지 위험)</li>
+                <li>시연 직전에 앱의 <b>[설정]</b> 칸에 본인만 잠깐 입력해 보여 주고, 발표가 끝나면 바로 <b>[키 삭제]</b>를 누르세요.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="copy-card" style="margin-top:10px;">
+            <div class="copy-top">
+              <span class="copy-label">혹시 AI Studio가 스스로 'API 키 입력창'을 만들어 버렸다면?</span>
+              <button class="btn-copy" onclick="copyText('s7RemoveKeyPrompt')">프롬프트 복사</button>
+            </div>
+            <pre class="copy-pre" id="s7RemoveKeyPrompt">별도의 API 키 입력창 없이 Google AI Studio 기본 환경에서 바로 AI가 응답하도록 수정해 줘.</pre>
+          </div>
+        </div>
+
         <div class="callout yellow">
-          안심 안내: 배포가 끝까지 불안정하거나 오류가 나더라도 포기하지 마세요. 30초 시연 영상이나 6주차에 정리한 최종 설계서(PRD)·시험 기록으로 발표해도 설계와 판단 과정은 동일하게 평가받습니다.
+          <b>안심 안내 (최종 심사 기준):</b> API 한도 초과나 외부 접속 오류 때문에 라이브 시연이 안 되더라도 감점되지 않습니다. 미리 찍어 둔 <b>30초 시연 영상</b>을 틀거나, 6주차에 정리한 <b>최종 설계서(PRD)와 시험 기록</b>을 화면에 띄워 놓고 "정상 입력과 예외 입력을 이렇게 시험해서 고쳤습니다"라고 설명하면 설계와 검증 점수는 동일하게 인정됩니다.
         </div>
       </div>
     </div>
